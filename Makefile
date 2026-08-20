@@ -17,13 +17,9 @@ install: all
 	sudo $(MAKE) -C $(KDIR) M=$(PWD) modules_install
 	sudo depmod -a $(shell uname -r)
 
-	$(PANEL_DTS).dtbo: $(PANEL_DTS).dts
-		dtc -@ -I dts -O dtb -o $@ $<
-		
+	sudo dtc -@ -I dts -O dtb -o $(PANEL_DTS).dtbo $(PANEL_DTS).dts	
 	sudo cp $(PANEL_DTS).dtbo /boot/firmware/overlays/
 
-	$(CTP_DTS).dtbo: $(CTP_DTS).dts
-		dtc -@ -I dts -O dtb -o $@ $<
-		
+	sudo dtc -@ -I dts -O dtb -o $(CTP_DTS).dtbo $(CTP_DTS).dts	
 	sudo cp $(CTP_DTS).dtbo /boot/firmware/overlays/
 
