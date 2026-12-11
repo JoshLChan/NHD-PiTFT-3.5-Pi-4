@@ -1,0 +1,48 @@
+/*
+
+ * vc4-kms-dsi-fl7703-nhd35.dts
+ 
+ */
+
+/dts-v1/;
+/plugin/;
+
+ 
+/ {
+
+	compatible = "brcm,bcm2835";
+	
+	fragment@0 {
+		target = <&dsi1>;
+		__overlay__ {
+			
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+			
+			port {
+				dsi_out: endpoint {
+					remote-endpoint = <&panel_in>;
+					data-lanes = <1 2>;
+				};
+			
+			};
+			
+			dsi_panel: dsi_panel@0 {
+				compatible = "forcelead,fl7703";
+				status = "okay";
+				reg = <0>;
+				reset-gpios = <&gpio 23 1>;
+				port {
+					panel_in: endpoint {
+						remote-endpoint = <&dsi_out>;
+						data-lanes = <1 2>;
+					};
+				};
+			
+			};
+		
+		};
+	};
+
+};
